@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days Lived Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="hell">
+    <h1>Days Lived Calculator</h1>
+    <label for="date">Select your birth date:</label>
+    <input type="date" id="date">
+    <button onclick="cal()">Calculate</button>
+    <h2 id="res"></h2>
+</div>
+
+<script>
+function cal()
+{
+    var dob = document.getElementById("date").value;
+    let today = new Date();
+    dob = new Date(dob);
+    
+    let diff = Math.abs(today - dob);
+    const difdays = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    const result = document.getElementById("res");
+
+    result.classList.remove("showResult");
+    void result.offsetWidth;   // restart animation
+
+    result.innerHTML = `You have lived approximately ${difdays} days.`;
+    result.classList.add("showResult");
+}
+</script>
+</body>
+</html>
